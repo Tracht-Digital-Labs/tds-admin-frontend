@@ -1,0 +1,1 @@
+import{m as e}from"./components.CPsRoSIQ.js";import{t}from"./jsx-runtime.DeJmsdMv.js";var n=t();function r(){return(0,n.jsx)(e,{endpoint:`/documents/summary`})}export{r as default};

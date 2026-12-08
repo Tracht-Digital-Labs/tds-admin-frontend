@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime.BLXQ4ufn.js";import{r as t}from"./chunk-VY4YAQC3.CSRNKsps.js";var n=e({Collapse:()=>t});export{n as t};

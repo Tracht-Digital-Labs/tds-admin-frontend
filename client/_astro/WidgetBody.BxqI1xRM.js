@@ -1,0 +1,1 @@
+import{m as e}from"./components.CDmA4EAW.js";import{t}from"./jsx-runtime.DeJmsdMv.js";var n=t();function r(){return(0,n.jsx)(e,{endpoint:`/projects/summary`,value:e=>Number(e.active??0)})}export{r as default};

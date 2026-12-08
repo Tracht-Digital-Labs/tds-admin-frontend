@@ -23,6 +23,7 @@
     "@fontsource/lato": "^5.2.7",
     "@tailwindcss/postcss": "~4.3.3",
     "@tracht-digital-labs/tds-core-frontend": "^0.33.6",
+    "@tracht-digital-labs/tds-ext-ai": "^0.1.0",
     "@tracht-digital-labs/tds-ext-analytics": "^0.1.3",
     "@tracht-digital-labs/tds-ext-billing": "^0.2.5",
     "@tracht-digital-labs/tds-ext-blog-cms": "^0.3.3",

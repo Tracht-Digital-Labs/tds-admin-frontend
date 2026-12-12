@@ -1,0 +1,1 @@
+import{m as e}from"./components.C-H7jEuI.js";import{t}from"./jsx-runtime.DeJmsdMv.js";var n=t();function r(){return(0,n.jsx)(e,{endpoint:`/cms/summary`,value:e=>Number(e.sites??0)})}export{r as default};

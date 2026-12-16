@@ -22,6 +22,7 @@ import documents from "@tracht-digital-labs/tds-ext-documents";
 import cards from "@tracht-digital-labs/tds-ext-cards";
 import opensource from "@tracht-digital-labs/tds-ext-opensource";
 import ai from "@tracht-digital-labs/tds-ext-ai";
+import freelancerPool from "@tracht-digital-labs/tds-ext-freelancer-pool";
 import analytics from "@tracht-digital-labs/tds-ext-analytics";
 
 /**
@@ -62,6 +63,7 @@ const EXTENSIONS: ExtensionManifest[] = [
   referrals,
   opensource,
   ai,
+  freelancerPool,
 ];
 
 const config = readFileSync(new URL("../astro.config.mjs", import.meta.url), "utf8");

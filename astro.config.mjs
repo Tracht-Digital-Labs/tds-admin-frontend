@@ -26,9 +26,10 @@ import documents from "@tracht-digital-labs/tds-ext-documents";
 import cards from "@tracht-digital-labs/tds-ext-cards";
 import opensource from "@tracht-digital-labs/tds-ext-opensource";
 import ai from "@tracht-digital-labs/tds-ext-ai";
+import freelancerPool from "@tracht-digital-labs/tds-ext-freelancer-pool";
 import analytics from "@tracht-digital-labs/tds-ext-analytics";
 
-const extensions = [timeTracker, supportTickets, contactTickets, liveChatCta, websiteCms, blogCms, shop, lexware, customers, billing, tools, messages, projects, documents, cards, analytics, referrals, opensource, ai];
+const extensions = [timeTracker, supportTickets, contactTickets, liveChatCta, websiteCms, blogCms, shop, lexware, customers, billing, tools, messages, projects, documents, cards, analytics, referrals, opensource, ai, freelancerPool];
 
 // This product builds as the ADMIN target (shell auth-hint key + brand).
 process.env.FRONTEND_TARGET = "admin";

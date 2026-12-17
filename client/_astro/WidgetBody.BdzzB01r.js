@@ -1,0 +1,1 @@
+import{m as e}from"./components.C4hRU0g8.js";import{t}from"./jsx-runtime.DLXsw1_I.js";var n=t();function r(){return n.jsx(e,{endpoint:`/cards/summary`,value:e=>n.jsxs(n.Fragment,{children:[e.published,n.jsxs(`span`,{className:`marginalia`,children:[` von `,e.total,` veröffentlicht`]})]})})}export{r as default};

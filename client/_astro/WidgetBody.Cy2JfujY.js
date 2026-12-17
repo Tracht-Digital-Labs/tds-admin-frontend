@@ -1,0 +1,1 @@
+import{m as e}from"./components.C4hRU0g8.js";import{t}from"./jsx-runtime.DLXsw1_I.js";var n=t();function r(){return n.jsx(e,{endpoint:`/projects/summary`,value:e=>Number(e.active??0)})}export{r as default};

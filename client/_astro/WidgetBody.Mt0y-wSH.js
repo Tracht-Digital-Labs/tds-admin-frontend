@@ -1,0 +1,1 @@
+import{m as e}from"./components.C4hRU0g8.js";import{t}from"./jsx-runtime.DLXsw1_I.js";var n=t();function r(){return n.jsx(e,{endpoint:`/contact/summary`,value:e=>Number(e.new??0),refreshOnModule:`contact-tickets`})}export{r as default};

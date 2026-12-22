@@ -42,7 +42,7 @@
     "@tracht-digital-labs/tds-ext-support-tickets": "^0.7.22",
     "@tracht-digital-labs/tds-ext-time-tracker": "^0.1.22",
     "@tracht-digital-labs/tds-ext-tools": "^0.5.11",
-    "@tracht-digital-labs/tds-ext-website-cms": "^0.5.3",
+    "@tracht-digital-labs/tds-ext-website-cms": "^0.5.4",
     "@tracht-digital-labs/tds-frontend-contract": "^1.15.2",
     "@tracht-digital-labs/tds-shared": "^0.68.14",
     "astro": "^7.5.2",

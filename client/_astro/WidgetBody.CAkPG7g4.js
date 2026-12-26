@@ -1,0 +1,1 @@
+import{m as e}from"./components.w9FEd7aX.js";import{t}from"./jsx-runtime.CSEL2ejO.js";var n=t();function r(){return n.jsx(e,{endpoint:`/freelancer-pool/summary`,value:e=>Number(e.new??0)})}export{r as default};

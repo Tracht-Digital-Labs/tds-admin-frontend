@@ -1,0 +1,1 @@
+import{O as e,T as n}from"./chunk-I7RD7LFL.BoEniyrM.js";import{t}from"./jsx-runtime.CSEL2ejO.js";var r=t();function i({value:t,label:i}){return!t||e(t)===null?null:r.jsxs(`span`,{children:[i?`${i} `:null,r.jsx(`time`,{dateTime:t,children:n(t)})]})}export{i as t};

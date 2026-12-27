@@ -2,8 +2,8 @@ name: Dev build → dev branch
 
 # On every push to main (and manual), build the panel and force-publish the
 # RELEASE TREE to the orphan `dev` branch — the continuously-built dev artifact +
-# build gate. NOT deployed; production goes via release.yml, which is the manual
-# button only. Installs the host + extensions from GitHub Packages
+# build gate. NOT deployed; production goes via release.yml on the same
+# push. Installs the host + extensions from GitHub Packages
 # (NPM_TOKEN = PACKAGE_TOKEN via the committed .npmrc).
 #
 # This workflow is also what tds-ext-tools-pkg dispatches after a @latest

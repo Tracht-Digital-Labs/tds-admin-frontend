@@ -1,34 +1,25 @@
-name: Release → release branch (manual)
+name: Release → release branch
 
-# Production deploy, ONLY on the manual button. Builds the panel, force-publishes
-# the RELEASE TREE to the orphan `release` branch (the production host pulls
-# this), then pings the deploy webhook. Installs host + extensions from GitHub
-# Packages (NPM_TOKEN = PACKAGE_TOKEN via the committed .npmrc).
+# Production deploy on every push to main (docs-only pushes excepted) and on the
+# manual button. The checks run in the same job before anything is published: if
+# tests or build fail, the `release` branch and the live site stay as
+# they are.
 #
-# `release/`, not `dist/`, since 2026-08-25: this product is server-rendered, so
-# the host needs the SSR bundle, the Passenger startup file and a prebuilt
-# node_modules alongside the document root. scripts/pack-release.mjs (from
-# tds-shared) assembles it as a postbuild and refuses to produce a tree that
-# could not start on the host.
+# scripts/pack-release.mjs (from tds-shared) assembles `release/` as a postbuild
+# and refuses to produce a tree that could not start on the host.
 #
-# ─── This used to run on every push to main, and on a dispatch from any
-#     tds-ext-* release. Both are gone, deliberately.
+# The release tree is a Node application (Passenger): the host needs the Node app
+# enabled, document root `client/`, startup file `app.cjs` and a restart after the
+# pull. The production host is set up that way. Before pointing DEPLOY_WEBHOOK_URL
+# at another host, configure that host first.
 #
-# While `release` was a folder of static files, an accidental publish was at
-# worst wrong content. It is an APPLICATION now: pushed at a domain still
-# configured for static serving it takes the panel down on EVERY path until
-# Plesk restarts the app. That must not be a side effect of a routine push —
-# the same reasoning that made tds-tools-frontend manual-only on 2026-08-24.
-#
-# The extension dispatch was worse: tds-ext-tools-pkg auto-releases a patch on
-# every push to ITS main and then dispatched THIS workflow, so a commit in a
-# different repo deployed the admin panel to production. That dispatch now
-# targets dev.yml (see tds-ext-tools-pkg/_build.yml, input `rebuild_workflow`).
-#
-# Continuous building still happens — dev.yml publishes the same tree to the
-# orphan `dev` branch on every push, without deploying.
+# Extension releases still dispatch dev.yml, not this workflow: a commit in another
+# repository must not deploy the panel.
 
 on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', 'docs/**']
   workflow_dispatch:
 
 concurrency:

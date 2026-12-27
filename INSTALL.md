@@ -230,21 +230,18 @@ anderen Stack ist ein zweiter Build, kein zweites Deployment.
 
 ### 5.4 Ausrollen
 
-**Seit 2026-08-25 ist Deployen eine bewusste Handlung, kein Nebeneffekt.**
+**Jeder Push auf `main` geht nach bestandenen Tests und Build in Produktion**
+(reine Doku-Änderungen ausgenommen).
 
-- **Jeder Push auf `main`** baut das Frontend und veröffentlicht den Release-Baum
-  auf den **`dev`-Branch** (`dev.yml`). Das ist ein Build, **kein** Deploy.
-- **Produktion nur über den manuellen Button**: *Actions → „Release → release
-  branch" → Run workflow*. Der pusht nach `release` und pingt
-  `DEPLOY_WEBHOOK_URL`.
-- Der Auto-Dispatch aus `tds-ext-tools-pkg` zielt jetzt ebenfalls auf `dev.yml`.
+- `release.yml` baut den Release-Baum, pusht ihn nach `release` und pingt
+  `DEPLOY_WEBHOOK_URL`. Schlägt eine Prüfung fehl, bleibt die Produktion unverändert.
+- `dev.yml` veröffentlicht denselben Stand auf dem **`dev`-Branch**, ohne Deploy.
+- Der Auto-Dispatch aus `tds-ext-tools-pkg` zielt auf `dev.yml`: ein Commit in
+  einem fremden Repo deployt das Panel nicht.
 
-> **Warum das umgestellt wurde.** Solange `release` ein Ordner statischer
-> Dateien war, war ein versehentlicher Push höchstens falscher Inhalt. Der
-> Branch ist jetzt eine **Anwendung**; auf eine noch statisch konfigurierte
-> Domain gepusht, legt er das Panel auf *allen* Pfaden lahm, bis Plesk die App
-> neu startet. Und `tds-ext-tools-pkg` released bei jedem Push auf sein `main`
-> automatisch — ein Commit in einem fremden Repo hätte also hier deployt.
+> **Neuer Host:** Der `release`-Branch ist eine **Anwendung**. Auf eine noch
+> statisch konfigurierte Domain gepusht, legt er das Panel auf *allen* Pfaden
+> lahm. Den Host deshalb zuerst einrichten (5.5) und erst danach den Webhook setzen.
 
 Per CLI (manueller Redeploy):
 ```bash

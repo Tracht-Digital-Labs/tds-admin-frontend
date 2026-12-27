@@ -27,7 +27,7 @@ npm start                       # run release/app.cjs locally
 - No page cache, ever. `vite.ssr.noExternal` covers `@tracht-digital-labs/`.
 - `public/.htaccess` never gets `Options +FollowSymLinks`.
 - `tsconfig.json` keeps `release/` excluded.
-- Production deploys only via the manual `release.yml` button.
+- Every push to `main` deploys to production via `release.yml` once its checks pass (docs-only pushes excepted).
 - Follows the TDS quality standard (`../tds-ops/standards/quality.md`): no AI slop, clean code.
 
 ## Topic files

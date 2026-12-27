@@ -24,12 +24,12 @@ Invariants, each failing silently without it (the test suite pins them):
 | Branch | Workflow | Result |
 |---|---|---|
 | `dev` | `dev.yml` on every push to `main` | Staging build artifact, **not deployed** |
-| `release` | `release.yml`, manual button | Builds, force-pushes `release/` to `release`, pings `DEPLOY_WEBHOOK_URL`; production pulls `release` |
+| `release` | `release.yml` on every push to `main`, or by button | Builds, force-pushes `release/` to `release`, pings `DEPLOY_WEBHOOK_URL`; production pulls `release` |
 
 - **The deployed branch is an application, not a folder of files.** `release` carries `app.cjs`,
   `server/`, `client/` (the document root) and a prebuilt `node_modules`. Pushed at a domain still
-  configured for static serving, it takes the panel down on every path. That is why `release.yml`
-  has no push trigger and other repos may only dispatch `dev.yml` here.
+  configured for static serving, it takes the panel down on every path: configure a new host before
+  pointing `DEPLOY_WEBHOOK_URL` at it. Other repos may only dispatch `dev.yml` here.
 - After a deploy the Node app needs a restart on the host.
 - **The vhost SPA fallback (`try_files … /index.html`) must be gone.** Left in place, it answers
   every unmatched path, including mis-resolved relative API calls, with 200 and dashboard HTML:

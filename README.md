@@ -46,10 +46,10 @@ cd release && node app.cjs      # run the deployable tree exactly as the host do
 ## Deploy
 
 - **`dev` branch** — auto-built on every push to `main` (`dev.yml`), not deployed.
-- **`release` branch** — the manual button (`release.yml`) builds the server
+- **`release` branch** — every push to `main` (`release.yml`) builds the server
   application, force-pushes `release/` and pings `DEPLOY_WEBHOOK_URL`.
 
-Production deploys are deliberately manual because `release/` is a running Node
+Tests and build run first; a failure publishes nothing. `release/` is a running Node
 application (`app.cjs`, `server/`, `client/`, prebuilt `node_modules/`), not a
 folder of static files.
 

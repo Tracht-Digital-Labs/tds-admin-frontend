@@ -1,0 +1,1 @@
+function e(e,t){let n=URL.createObjectURL(e);(function(e,t){let n=document.createElement(`a`);n.href=e,n.download=t,n.rel=`noopener`,n.style.display=`none`,document.body.appendChild(n),n.click(),n.remove()})(n,t),setTimeout(()=>URL.revokeObjectURL(n),1e3)}function t(t,n,r=`text/plain;charset=utf-8`){e(new Blob([t],{type:r}),n)}export{t as n,e as t};
